@@ -75,4 +75,3 @@ export default defineType({
     }),
   ],
 });
-2
