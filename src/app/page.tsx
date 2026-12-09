@@ -14,6 +14,12 @@ export default function Home() {
           >
             Products
           </Link>
+          <Link
+            href="/designer"
+            className="text-sm font-medium hover:text-stone-600"
+          >
+            Designer workspace
+          </Link>
         </nav>
       </header>
 

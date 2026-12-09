@@ -12,13 +12,21 @@ export default async function ProductsPage() {
           <Link href="/" className="text-sm font-semibold tracking-[0.18em]">
             DESIGN FIRM
           </Link>
-          <Link
-            href="/products"
-            className="text-sm font-medium underline underline-offset-4"
-            aria-current="page"
-          >
-            Products
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/products"
+              className="text-sm font-medium underline underline-offset-4"
+              aria-current="page"
+            >
+              Products
+            </Link>
+            <Link
+              href="/designer"
+              className="text-sm font-medium hover:text-stone-600"
+            >
+              Designer workspace
+            </Link>
+          </div>
         </nav>
       </header>
 
