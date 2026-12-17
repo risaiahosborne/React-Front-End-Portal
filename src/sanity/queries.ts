@@ -62,3 +62,42 @@ export const getProductBySlug = async (slug: string) => {
     { slug }
   );
 };
+
+export type RoomHotspotData = {
+  _key: string;
+  label: string;
+  x: number;
+  y: number;
+  description?: string | null;
+  category?: string | null;
+  productSlug?: string | null;
+};
+
+export type RoomData = {
+  _id: string;
+  title: string;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
+  hotspots?: RoomHotspotData[] | null;
+};
+
+export const getRoom = async (slug: string) => {
+  return client.fetch<RoomData | null>(
+    `*[_type == "room" && slug.current == $slug][0]{
+      _id,
+      title,
+      "imageUrl": image.asset->url,
+      "imageAlt": coalesce(image.alt, title),
+      hotspots[]{
+        _key,
+        label,
+        x,
+        y,
+        description,
+        "category": product->category->name,
+        "productSlug": product->slug.current
+      }
+    }`,
+    { slug }
+  );
+};

@@ -5,6 +5,7 @@ import category from "./category";
 import material from "./material";
 import finish from "./finish";
 import inspiration from "./inspiration";
+import room from "./room";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -13,5 +14,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     material,
     finish,
     inspiration,
+    room,
   ],
 };
