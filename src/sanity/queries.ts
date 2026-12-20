@@ -101,3 +101,34 @@ export const getRoom = async (slug: string) => {
     { slug }
   );
 };
+
+export type ProjectCategory = "kitchen" | "bathroom" | "living" | "other";
+
+export type ProjectData = {
+  _id: string;
+  title: string;
+  category: ProjectCategory;
+  summary: string;
+  imageUrl: string;
+  imageAlt: string;
+  designStory?: string | null;
+  materials?: (string | null)[] | null;
+  finishes?: (string | null)[] | null;
+};
+
+export const getProjects = async () => {
+  return client.fetch<ProjectData[]>(
+    `*[_type == "project" && !(_id in path("drafts.**")) && defined(slug.current)]
+      | order(title asc){
+        _id,
+        title,
+        category,
+        summary,
+        "imageUrl": image.asset->url,
+        "imageAlt": coalesce(image.alt, title),
+        designStory,
+        "materials": materials[]->name,
+        "finishes": finishes[]->name
+      }`
+  );
+};
