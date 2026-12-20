@@ -1,6 +1,6 @@
 # Project Context: Design Firm Portal
 
-Last updated: December 17, 2026  
+Last updated: December 19, 2026
 Purpose: Help a developer or AI assistant continue project work without starting from scratch.
 
 ## Project Facts
@@ -34,6 +34,7 @@ The January demo is a polished public-facing experience, not a fully operational
 | `/designer/login` | Exists; not a January priority |
 | `/studio` | Sanity Studio |
 | `/explore` | Interactive room experience; uses published Sanity room content when available and demo fallback otherwise |
+| `/contact` | Design consultation page with a request form |
 
 ### Verified functionality
 
@@ -42,6 +43,8 @@ The January demo is a polished public-facing experience, not a fully operational
 - `/explore` fetches the `kitchen` room from Sanity and maps its hotspots to product links when published room data is available. This live-content branch still needs verification with a published Room document.
 - The Sanity project and `production` dataset have been confirmed.
 - No Room documents are currently published in the Sanity dataset.
+- `/contact` presents the consultation process and accepts name, email, optional phone and message, and project type. The server action validates submissions, returns field errors while preserving entered values, and includes a honeypot field.
+- The consultation form and route were verified by the developer with `npm run dev` and `npm run build`.
 
 ### Interactive room files
 
@@ -71,7 +74,7 @@ src/sanity/schemaTypes/room.ts              Sanity Room document schema
 | 1 | Interactive kitchen prototype | Done (prototype) |
 | 2 | Redesigned homepage and navigation | Not started |
 | 3 | Connect room hotspots to Sanity products | Wired in code; awaiting a published Room document for live-data verification |
-| 4 | Consultation page and inspiration gallery | Not started |
+| 4 | Consultation page and inspiration gallery | Consultation page implemented; inspiration gallery not started |
 | 5 | Mobile testing, accessibility review, and stakeholder demo | Not started |
 
 Next content step: publish a `Room` with slug `kitchen` and verify the live Sanity branch. Milestone 2 (homepage redesign) follows.
@@ -130,6 +133,7 @@ The following are from meeting notes and are **not yet owner-approved**:
 - Room photos, hotspot positions, linked products, and descriptions are queried from Sanity for published Room documents; `demoRoom` is the temporary fallback.
 - Product detail pages should reuse the existing Next.js product routes.
 - Consultation requests should use Next.js forms with secure backend form processing.
+- The `/contact` consultation form is a demo implementation: `src/app/(public)/contact/actions.ts` currently logs valid submissions to the server console. It does not store or email them. Connect `deliverRequest` to an approved lead process before public launch; update the success copy to reflect actual delivery.
 - Use Framer Motion only if animation is needed.
 - Accessibility: hotspots are buttons with `aria-label` and `aria-pressed`; the panel uses `aria-live="polite"`.
 
@@ -138,6 +142,7 @@ The following are from meeting notes and are **not yet owner-approved**:
 - Add Vitest and React Testing Library coverage for `InteractiveRoom`: initial prompt, selecting a hotspot, and deselecting it.
 - Use TDD for Sanity-to-`Fixture` mapping and hotspot coordinate validation (0-100).
 - Add a Playwright smoke test for `/explore` before the January 15, 2027 demo.
+- Decide and implement the consultation lead destination (email, Sanity, CRM, or RFMS) before public launch; the current form only logs requests.
 - Improve hotspot contrast on bright photos (for example `ring-2 ring-black/20` or a subtle pulse).
 - Review responsive hotspot placement, keyboard interaction, and contrast during accessibility testing.
 
