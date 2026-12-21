@@ -25,7 +25,9 @@ export default async function ExplorePage() {
               y: h.y,
               href: h.productSlug
                   ? `/product/${h.productSlug}`
-                  : "/products",
+                  : h.categorySlug
+                    ? `/products?category=${h.categorySlug}`
+                    : "/products",
           }))
         : demoRoom.fixtures;
 

@@ -1,7 +1,7 @@
 import type { Fixture } from "./FixturePanel";
 
 export const demoRoom = {
-    imageUrl: "/images/kitchen-demo.jpg",
+    imageUrl: "/images/projects/kitchen-demo.jpg",
     imageAlt: "Demonstration kitchen",
     fixtures: [
         {

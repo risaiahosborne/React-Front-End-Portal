@@ -71,6 +71,13 @@ export default defineType({
               type: "reference",
               to: [{ type: "product" }],
             }),
+            defineField({
+              name: "category",
+              title: "Linked Category",
+              type: "reference",
+              to: [{ type: "category" }],
+              description: "Used when no product is linked.",
+            }),
           ],
         }),
       ],

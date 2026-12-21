@@ -23,15 +23,18 @@ type ProductListingItem = {
   categoryName?: string | null;
 };
 
-export const getProducts = async () => {
+export const getProducts = async (categorySlug?: string) => {
   return client.fetch<ProductListingItem[]>(
-    `*[_type == "product" && defined(slug.current)] | order(name asc){
+    `*[_type == "product" && defined(slug.current)
+      && (!defined($category) || category->slug.current == $category)
+    ] | order(name asc){
       _id,
       name,
       "slug": slug.current,
       "imageUrl": images[0].asset->url,
       "categoryName": category->name
-    }`
+    }`,
+    { category: categorySlug ?? null }
   );
 };
 
@@ -71,6 +74,7 @@ export type RoomHotspotData = {
   description?: string | null;
   category?: string | null;
   productSlug?: string | null;
+  categorySlug?: string | null;
 };
 
 export type RoomData = {
@@ -94,8 +98,9 @@ export const getRoom = async (slug: string) => {
         x,
         y,
         description,
-        "category": product->category->name,
-        "productSlug": product->slug.current
+        "category": coalesce(product->category->name, category->name),
+        "categorySlug": coalesce(product->category->slug.current, category->slug.current),
+        "productSlug": product->slug.current,
       }
     }`,
     { slug }
