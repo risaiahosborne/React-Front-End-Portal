@@ -1,6 +1,6 @@
 # Project Context: Design Firm Portal
 
-Last updated: December 19, 2026
+Last updated: December 22, 2026
 Purpose: Help a developer or AI assistant continue project work without starting from scratch.
 
 ## Project Facts
@@ -43,7 +43,9 @@ The January demo is a polished public-facing experience, not a fully operational
 - `/explore` fetches the `kitchen` room from Sanity and maps its hotspots to product links when published room data is available. This live-content branch still needs verification with a published Room document.
 - The Sanity project and `production` dataset have been confirmed.
 - No Room documents are currently published in the Sanity dataset.
-- `/contact` presents the consultation process and accepts name, email, optional phone and message, and project type. The server action validates submissions, returns field errors while preserving entered values, and includes a honeypot field.
+- `/contact` presents the consultation process and accepts name, email, optional phone and message, and project type. The server action validates submissions, includes a honeypot, rate-limits to 3 attempts per IP per 15 minutes using Upstash Redis, and sends valid submissions through Resend.
+- The contact action does not log customer values or API credentials. Delivery failures return a generic error; success is returned only after Resend accepts the request.
+- Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in `.env.local` and the deployment environment. Rate limiting fails closed if Redis is unavailable, those settings are missing, or a client IP header is unavailable; live rate-limit behavior still needs verification after configuration.
 - The consultation form and route were verified by the developer with `npm run dev` and `npm run build`.
 
 ### Interactive room files
@@ -133,7 +135,7 @@ The following are from meeting notes and are **not yet owner-approved**:
 - Room photos, hotspot positions, linked products, and descriptions are queried from Sanity for published Room documents; `demoRoom` is the temporary fallback.
 - Product detail pages should reuse the existing Next.js product routes.
 - Consultation requests should use Next.js forms with secure backend form processing.
-- The `/contact` consultation form is a demo implementation: `src/app/(public)/contact/actions.ts` currently logs valid submissions to the server console. It does not store or email them. Connect `deliverRequest` to an approved lead process before public launch; update the success copy to reflect actual delivery.
+- Consultation submissions are emailed through Resend and are not stored by the application. Confirm the recipient, approved sender domain, and retention/privacy notice before public launch.
 - Use Framer Motion only if animation is needed.
 - Accessibility: hotspots are buttons with `aria-label` and `aria-pressed`; the panel uses `aria-live="polite"`.
 
@@ -142,7 +144,7 @@ The following are from meeting notes and are **not yet owner-approved**:
 - Add Vitest and React Testing Library coverage for `InteractiveRoom`: initial prompt, selecting a hotspot, and deselecting it.
 - Use TDD for Sanity-to-`Fixture` mapping and hotspot coordinate validation (0-100).
 - Add a Playwright smoke test for `/explore` before the January 15, 2027 demo.
-- Decide and implement the consultation lead destination (email, Sanity, CRM, or RFMS) before public launch; the current form only logs requests.
+- Confirm production Resend delivery and Upstash configuration before launch; decide whether consultation requests should also be stored in a CRM, Sanity, or RFMS.
 - Improve hotspot contrast on bright photos (for example `ring-2 ring-black/20` or a subtle pulse).
 - Review responsive hotspot placement, keyboard interaction, and contrast during accessibility testing.
 

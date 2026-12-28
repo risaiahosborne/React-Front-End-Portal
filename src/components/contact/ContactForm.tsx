@@ -83,6 +83,7 @@ export default function ConsultationForm() {
                         name="name"
                         type="text"
                         autoComplete="name"
+                        maxLength={100}
                         defaultValue={values.name}
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={
@@ -109,6 +110,7 @@ export default function ConsultationForm() {
                         name="email"
                         type="email"
                         autoComplete="email"
+                        maxLength={254}
                         defaultValue={values.email}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={
@@ -136,6 +138,7 @@ export default function ConsultationForm() {
                         name="phone"
                         type="tel"
                         autoComplete="tel"
+                        maxLength={30}
                         defaultValue={values.phone}
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={
@@ -201,6 +204,7 @@ export default function ConsultationForm() {
                     id="message"
                     name="message"
                     rows={5}
+                    maxLength={2000}
                     defaultValue={values.message}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={
