@@ -30,3 +30,13 @@ Example category, material, finish, and product records were added as
 unpublished drafts in Sanity. Review and update the drafts in Studio before
 publishing them to the live catalog. The sample product reuses an existing
 catalog image.
+
+## Dependency maintenance
+
+Use `npm ci` to install the exact versions recorded in `package-lock.json`.
+The dependency overrides in `package.json` patch Sanity CLI transitive
+dependencies without downgrading Sanity: the AWS credential-provider pin works
+around an upstream dependency range for an unpublished version, and the
+`@vercel/frameworks` overrides select patched same-major `js-yaml` and
+`smol-toml` releases. Recheck these overrides during routine dependency
+updates and remove them when upstream ranges are corrected.
