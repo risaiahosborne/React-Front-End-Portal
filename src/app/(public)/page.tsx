@@ -201,7 +201,7 @@ export default function HomePage() {
                     </p>
 
                     <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-                        Let's Create Something Beautiful Together.
+                        Let&apos;s create something beautiful.
                     </h2>
 
                     <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-stone-300">
