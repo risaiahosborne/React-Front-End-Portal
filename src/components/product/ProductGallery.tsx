@@ -43,6 +43,7 @@ export default function ProductGallery({ images }: ProductGalleryProps) {
             src={activeImageUrl}
             alt="Product image"
             fill
+            sizes="(max-width: 1536px) calc(100vw - 3rem), 1488px"
             className="object-cover"
           />
         )}
@@ -65,6 +66,7 @@ export default function ProductGallery({ images }: ProductGalleryProps) {
                 src={imageUrl}
                 alt="Thumbnail"
                 fill
+                sizes="80px"
                 className="object-cover"
               />
             </button>
